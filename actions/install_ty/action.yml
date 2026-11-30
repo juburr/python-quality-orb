@@ -45,10 +45,10 @@ inputs:
     default: strict
   version:
     description: >
-      Version of ty to install, such as 0.0.91. A leading "v" is ignored, and
+      Version of ty to install, such as 0.0.109. A leading "v" is ignored, and
       environment variables are expanded. ty is in beta: its diagnostics change
       between releases, so pin the release a project was checked with.
-    default: "0.0.91"
+    default: "0.0.109"
 
 runs:
   using: composite

@@ -243,16 +243,16 @@ check "from PyPI, with no keyring" call_has "pip install" "--default-index https
 check "ignoring uv configuration" call_has "pip install" "--no-config"
 check "and UV_NO_CONFIG is set besides" uv_env "UV_NO_CONFIG=1"
 check "with a cache of its own" grep -q '^  env UV_CACHE_DIR=/tmp' "${STUB}/uv.log"
-check "the lock is the 2.4.0 block of src/install/mypy/locks.txt" diff -q <(block mypy 2.4.0) "${STUB}/lock.txt"
+check "the lock is the 2.4.1 block of src/install/mypy/locks.txt" diff -q <(block mypy 2.4.1) "${STUB}/lock.txt"
 check "uv runs in a directory with no project files" bash -c '! grep "^  cwd " "$1" | grep -qv "^  cwd /tmp"' _ "${STUB}/uv.log"
-check "says how many packages it pins" said "Installing mypy 2.4.0 from its lock ($(block mypy 2.4.0 | grep -c '^[A-Za-z0-9]') packages"
+check "says how many packages it pins" said "Installing mypy 2.4.1 from its lock ($(block mypy 2.4.1 | grep -c '^[A-Za-z0-9]') packages"
 check "the script that runs it is in install_path" test -x "${BIN}/mypy"
 check "and runs mypy with python -I" grep -q "^exec '${HOME_DIR}/.python-quality-orb/venvs/mypy/bin/python' -I -m mypy \"\$@\"$" "${BIN}/mypy"
-check "which works" bash -c '[[ "$("$1" --version)" == "mypy 2.4.0" ]]' _ "${BIN}/mypy"
+check "which works" bash -c '[[ "$("$1" --version)" == "mypy 2.4.1" ]]' _ "${BIN}/mypy"
 check "the environment is in venvs/mypy" test -f "${HOME_DIR}/.python-quality-orb/venvs/mypy/pyvenv.cfg"
 check "no staging directory is left" bash -c '[[ -z "$(find "$1" -maxdepth 1 -name ".mypy.*")" ]]' _ "${HOME_DIR}/.python-quality-orb/venvs"
 check "the install record says it was verified" test "$(record .verified mypy)" = true
-check "with the lock's SHA-256" test "$(record .lock_sha256 mypy)" = "$(block mypy 2.4.0 | sha256sum | awk '{ print $1 }')"
+check "with the lock's SHA-256" test "$(record .lock_sha256 mypy)" = "$(block mypy 2.4.1 | sha256sum | awk '{ print $1 }')"
 check "the Python" test "$(record '.python.version + " " + .python.source' mypy)" = "3.14.10 uv"
 check "uv's version" test "$(record .uv mypy)" = "0.13.6"
 check "what is installed" test "$(record '.packages[0].name' mypy)" = "stub-package"
@@ -267,11 +267,11 @@ check "the script runs the new one" bash -c '[[ "$("$1" --version)" == "mypy 2.3
 
 run install_mypy -- STUB_TOOL=mypy STUB_REPORT_VERSION=9.9.9
 check "a tool that reports another version fails" rc_is 1
-check "saying so" said "mypy reports 'mypy 9.9.9', not version 2.4.0"
+check "saying so" said "mypy reports 'mypy 9.9.9', not version 2.4.1"
 check "and leaves the environment there was" bash -c '[[ "$("$1" --version)" == "mypy 2.3.0" ]]' _ "${BIN}/mypy"
 run install_mypy -- STUB_TOOL=mypy STUB_RUN_EXIT=1
 check "a tool that doesn't run fails the install" rc_is 1
-check "saying so" said "mypy 2.4.0 was installed, but doesn't run"
+check "saying so" said "mypy 2.4.1 was installed, but doesn't run"
 run install_mypy -- STUB_TOOL=mypy STUB_INSTALL_EXIT=1
 check "a failed uv pip install fails the install" rc_is 1
 check "with uv's error" said "hash mismatch for some-package"
@@ -280,9 +280,9 @@ check "and leaves the environment there was" bash -c '[[ "$("$1" --version)" == 
 echo "=== verify_checksums"
 run install_mypy version=9.9.9 -- STUB_TOOL=mypy
 check "strict refuses a release without a lock" rc_is 1
-check "naming the ones it has" said "It has locks for: 2.4.0."
+check "naming the ones it has" said "It has locks for: 2.4.1 2.4.0."
 check "before running uv" not_called "python"
-run install_mypy version=v2.4.0 -- STUB_TOOL=mypy
+run install_mypy version=v2.4.1 -- STUB_TOOL=mypy
 check "a leading v is ignored" rc_is 0
 run install_mypy version=9.9.9 verify_checksums=known_versions -- STUB_TOOL=mypy
 check "known_versions installs a release without a lock" rc_is 0
@@ -291,13 +291,13 @@ check "without --require-hashes" call_lacks "pip install" "--require-hashes"
 check "but still wheels only" call_has "pip install" "--only-binary :all:"
 check "the requirement is the release" call_has "pip install" " mypy==9.9.9"
 check "and the record says it wasn't verified" test "$(record .verified mypy)" = false
-run install_mypy version=2.4.0 verify_checksums=false -- STUB_TOOL=mypy
+run install_mypy version=2.4.1 verify_checksums=false -- STUB_TOOL=mypy
 check "false installs a listed release unverified too" rc_is 0
 check "with a warning" said "WARN: verify_checksums is false"
-run install_mypy version='$ORB_TEST_VERSION' -- STUB_TOOL=mypy ORB_TEST_VERSION=2.4.0 PATH="${WORK}/cli:${WORK}/path:${CLEAN_PATH}"
+run install_mypy version='$ORB_TEST_VERSION' -- STUB_TOOL=mypy ORB_TEST_VERSION=2.4.1 PATH="${WORK}/cli:${WORK}/path:${CLEAN_PATH}"
 check "a version from an environment variable is expanded by the CircleCI CLI" rc_is 0
-check "to the release it names" said "Installing mypy 2.4.0 from its lock"
-run install_mypy version='$ORB_TEST_VERSION' -- STUB_TOOL=mypy ORB_TEST_VERSION=2.4.0
+check "to the release it names" said "Installing mypy 2.4.1 from its lock"
+run install_mypy version='$ORB_TEST_VERSION' -- STUB_TOOL=mypy ORB_TEST_VERSION=2.4.1
 check "without the CLI it is taken as is" rc_is 1
 check "and refused, since it isn't a release" said "version must be a mypy release, such as 1.2.3, not '\$ORB_TEST_VERSION'"
 

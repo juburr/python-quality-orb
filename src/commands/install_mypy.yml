@@ -13,9 +13,9 @@ description: >
 parameters:
   version:
     type: string
-    default: "2.4.0"
+    default: "2.4.1"
     description: >
-      The mypy release to install, such as 2.4.0. strict verification
+      The mypy release to install, such as 2.4.1. strict verification
       installs only the releases this orb has a lock for. A leading "v"
       is ignored, and environment variables are expanded.
   index_url:
@@ -68,7 +68,7 @@ parameters:
       command does.
   uv_version:
     type: string
-    default: "0.13.6"
+    default: "0.13.10"
     description: The version of uv to install first (see install_uv). Environment variables are expanded.
   download_base_url:
     type: string

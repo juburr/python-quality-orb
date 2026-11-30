@@ -22,15 +22,15 @@ parameters:
       is. An unknown name fails the step.
   ruff_version:
     type: string
-    default: "0.17.2"
+    default: "0.17.6"
     description: The Ruff release, when tools names it. Environment variables are expanded.
   ty_version:
     type: string
-    default: "0.0.91"
+    default: "0.0.109"
     description: The ty release, when tools names it. Environment variables are expanded.
   mypy_version:
     type: string
-    default: "2.4.0"
+    default: "2.4.1"
     description: The mypy release, when tools names it. Environment variables are expanded.
   pyright_version:
     type: string
@@ -54,7 +54,7 @@ parameters:
     description: The check-wheel-contents release, when tools names it. Environment variables are expanded.
   uv_version:
     type: string
-    default: "0.13.6"
+    default: "0.13.10"
     description: >
       The uv release, when tools names uv, python or a tool installed with
       it. Environment variables are expanded.

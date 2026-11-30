@@ -103,7 +103,7 @@ flowchart LR
 version: 2.1
 
 orbs:
-  python-quality: juburr/python-quality-orb@0.2.0
+  python-quality: juburr/python-quality-orb@0.2.1
 
 jobs:
   quality:
@@ -144,14 +144,14 @@ jobs:
       security-events: write
     steps:
       - uses: actions/checkout@v7
-      - uses: juburr/python-quality-orb/actions/install@v0.2.0
+      - uses: juburr/python-quality-orb/actions/install@v0.2.1
         with:
           tools: ruff,ty,uv
       - run: uv sync
-      - uses: juburr/python-quality-orb/actions/fmt@v0.2.0
-      - uses: juburr/python-quality-orb/actions/lint@v0.2.0
-      - uses: juburr/python-quality-orb/actions/ty@v0.2.0
-      - uses: juburr/python-quality-orb/actions/test@v0.2.0
+      - uses: juburr/python-quality-orb/actions/fmt@v0.2.1
+      - uses: juburr/python-quality-orb/actions/lint@v0.2.1
+      - uses: juburr/python-quality-orb/actions/ty@v0.2.1
+      - uses: juburr/python-quality-orb/actions/test@v0.2.1
       - uses: github/codeql-action/upload-sarif@v4
         if: always()
         with:
@@ -272,15 +272,15 @@ Every parameter that names a value expands environment variables, except `output
 | Parameter | Default | Description |
 |---|---|---|
 | `tools` | `ruff,mypy` | Any of `ruff`, `ty`, `mypy`, `pyright`, `deptry`, `griffe`, `twine`, `check-wheel-contents`, `uv` and `python`, separated by commas or spaces |
-| `ruff_version` | `0.17.2` | The Ruff release |
-| `ty_version` | `0.0.91` | The ty release |
-| `mypy_version` | `2.4.0` | The mypy release |
+| `ruff_version` | `0.17.6` | The Ruff release |
+| `ty_version` | `0.0.109` | The ty release |
+| `mypy_version` | `2.4.1` | The mypy release |
 | `pyright_version` | `1.1.414` | The Pyright release |
 | `deptry_version` | `0.25.1` | The deptry release |
 | `griffe_version` | `2.4.1` | The Griffe release |
 | `twine_version` | `7.0.0` | The twine release |
 | `check_wheel_contents_version` | `0.6.3` | The check-wheel-contents release |
-| `uv_version` | `0.13.6` | The uv release, installed whenever a tool needs it |
+| `uv_version` | `0.13.10` | The uv release, installed whenever a tool needs it |
 | `python` | `3.14` | The Python the locked tools run on: `3.11` to `3.14` for a CPython uv downloads, `system`, or an interpreter's absolute path. It isn't your project's Python |
 | `index_url` | `https://pypi.org/simple` | The package index to install the locked tools from |
 | `python_install_mirror` | | A mirror of uv's Python downloads, `https://` or `file://` |
@@ -293,7 +293,7 @@ Every parameter that names a value expands environment variables, except `output
 
 | Parameter | Default | Description |
 |---|---|---|
-| `version` | `0.17.2` | The Ruff release, from 0.16.0 |
+| `version` | `0.17.6` | The Ruff release, from 0.16.0 |
 | `verify_checksums` | `strict` | `strict`, `known_versions` or `false` |
 | `install_path` | `~/.python-quality-orb/bin` | Directory for `ruff`, added to the `PATH` |
 | `download_base_url` | | An https mirror of GitHub Releases. A mirror that needs a login gets the `.netrc` entry for its host; see [Mirrors That Need a Login](#-mirrors-that-need-a-login). |
@@ -301,11 +301,11 @@ Every parameter that names a value expands environment variables, except `output
 
 ### `python-quality/install_ty`
 
-As `install_ruff`, with `version` defaulting to `0.0.91`, from 0.0.84.
+As `install_ruff`, with `version` defaulting to `0.0.109`, from 0.0.84.
 
 ### `python-quality/install_uv`
 
-As `install_ruff`, with `version` defaulting to `0.13.6`, from 0.13.0. The install commands of the locked tools run it first unless `install_uv` is false, and `package` builds with it.
+As `install_ruff`, with `version` defaulting to `0.13.10`, from 0.13.0. The install commands of the locked tools run it first unless `install_uv` is false, and `package` builds with it.
 
 ### `python-quality/install_python`
 
@@ -313,7 +313,7 @@ As `install_ruff`, with `version` defaulting to `0.13.6`, from 0.13.0. The insta
 
 ### `python-quality/install_mypy`
 
-`version` (default `2.4.0`), `python`, `index_url`, `python_install_mirror`, `caching`, `install_path`, `verify_checksums`, `download_base_url` and `uv_version`, as for `install`, and `install_uv` (default `true`): install uv first, or use the one an earlier `install_uv` put in `install_path`. mypy runs from its own environment with `python -I`, through a script named `mypy` in `install_path`.
+`version` (default `2.4.1`), `python`, `index_url`, `python_install_mirror`, `caching`, `install_path`, `verify_checksums`, `download_base_url` and `uv_version`, as for `install`, and `install_uv` (default `true`): install uv first, or use the one an earlier `install_uv` put in `install_path`. mypy runs from its own environment with `python -I`, through a script named `mypy` in `install_path`.
 
 ### `python-quality/install_pyright`
 
@@ -392,6 +392,8 @@ mypy runs with `-O json --no-error-summary`, `--python-executable` the environme
 
 `ty check --output-format gitlab --python <environment>`. ty is in beta: its diagnostics change between releases, so pin `ty_version`. A file ty can't read, a configuration it can't use, or a crash fails the step either way. The job's `TY_*` variables and a user-level ty configuration are ignored.
 
+The default ty moved from 0.0.91 to 0.0.109 in this orb's 0.2.1, and ty renamed or split many rules in between, such as `unresolved-import`, now `import-not-found` (0.0.97). A configuration that still names a renamed rule gets a `renamed-rule` warning (and an unknown name an `unknown-rule` one), which fails the step at the default `fail_on: warning`. Rename the rules, or keep `ty_version: 0.0.91` until you do.
+
 ### `python-quality/test`
 
 | Parameter | Default | Description |
@@ -451,26 +453,26 @@ Every command has a composite action of the same name, with the same inputs and 
 
 | Action | Command |
 |---|---|
-| `juburr/python-quality-orb/actions/install@v0.2.0` | `install` |
-| `juburr/python-quality-orb/actions/install_ruff@v0.2.0` | `install_ruff` |
-| `juburr/python-quality-orb/actions/install_ty@v0.2.0` | `install_ty` |
-| `juburr/python-quality-orb/actions/install_uv@v0.2.0` | `install_uv` |
-| `juburr/python-quality-orb/actions/install_python@v0.2.0` | `install_python` |
-| `juburr/python-quality-orb/actions/install_mypy@v0.2.0` | `install_mypy` |
-| `juburr/python-quality-orb/actions/install_pyright@v0.2.0` | `install_pyright` |
-| `juburr/python-quality-orb/actions/install_deptry@v0.2.0` | `install_deptry` |
-| `juburr/python-quality-orb/actions/install_griffe@v0.2.0` | `install_griffe` |
-| `juburr/python-quality-orb/actions/install_twine@v0.2.0` | `install_twine` |
-| `juburr/python-quality-orb/actions/install_check_wheel_contents@v0.2.0` | `install_check_wheel_contents` |
-| `juburr/python-quality-orb/actions/fmt@v0.2.0` | `fmt` |
-| `juburr/python-quality-orb/actions/lint@v0.2.0` | `lint` |
-| `juburr/python-quality-orb/actions/mypy@v0.2.0` | `mypy` |
-| `juburr/python-quality-orb/actions/pyright@v0.2.0` | `pyright` |
-| `juburr/python-quality-orb/actions/ty@v0.2.0` | `ty` |
-| `juburr/python-quality-orb/actions/test@v0.2.0` | `test` |
-| `juburr/python-quality-orb/actions/deps@v0.2.0` | `deps` |
-| `juburr/python-quality-orb/actions/api_compat@v0.2.0` | `api_compat` |
-| `juburr/python-quality-orb/actions/package@v0.2.0` | `package` |
+| `juburr/python-quality-orb/actions/install@v0.2.1` | `install` |
+| `juburr/python-quality-orb/actions/install_ruff@v0.2.1` | `install_ruff` |
+| `juburr/python-quality-orb/actions/install_ty@v0.2.1` | `install_ty` |
+| `juburr/python-quality-orb/actions/install_uv@v0.2.1` | `install_uv` |
+| `juburr/python-quality-orb/actions/install_python@v0.2.1` | `install_python` |
+| `juburr/python-quality-orb/actions/install_mypy@v0.2.1` | `install_mypy` |
+| `juburr/python-quality-orb/actions/install_pyright@v0.2.1` | `install_pyright` |
+| `juburr/python-quality-orb/actions/install_deptry@v0.2.1` | `install_deptry` |
+| `juburr/python-quality-orb/actions/install_griffe@v0.2.1` | `install_griffe` |
+| `juburr/python-quality-orb/actions/install_twine@v0.2.1` | `install_twine` |
+| `juburr/python-quality-orb/actions/install_check_wheel_contents@v0.2.1` | `install_check_wheel_contents` |
+| `juburr/python-quality-orb/actions/fmt@v0.2.1` | `fmt` |
+| `juburr/python-quality-orb/actions/lint@v0.2.1` | `lint` |
+| `juburr/python-quality-orb/actions/mypy@v0.2.1` | `mypy` |
+| `juburr/python-quality-orb/actions/pyright@v0.2.1` | `pyright` |
+| `juburr/python-quality-orb/actions/ty@v0.2.1` | `ty` |
+| `juburr/python-quality-orb/actions/test@v0.2.1` | `test` |
+| `juburr/python-quality-orb/actions/deps@v0.2.1` | `deps` |
+| `juburr/python-quality-orb/actions/api_compat@v0.2.1` | `api_compat` |
+| `juburr/python-quality-orb/actions/package@v0.2.1` | `package` |
 
 What one action exports, later steps see, as with CircleCI's `BASH_ENV`. A few differences:
 
@@ -524,9 +526,9 @@ An entry the install can't use as curl would, one without a login or password or
 
 ## 🔐 Checksum Verification
 
-**Ruff, ty and uv.** `src/install/<tool>/install.sh` holds the SHA-512 of the binary in the static musl release archives for amd64 and arm64: Ruff **0.16.0 to 0.17.2**, ty **0.0.84 to 0.0.91**, uv **0.13.0 to 0.13.6**. `src/install/<tool>/install_hash.sh -v <version>` prints new entries after checking each archive against the SHA-256 the release publishes beside it, and against its GitHub build attestation from Astral's release workflow when `gh` is installed.
+**Ruff, ty and uv.** `src/install/<tool>/install.sh` holds the SHA-512 of the binary in the static musl release archives for amd64 and arm64: Ruff **0.16.0 to 0.17.6**, ty **0.0.84 to 0.0.109**, uv **0.13.0 to 0.13.10**. `src/install/<tool>/install_hash.sh -v <version>` prints new entries after checking each archive against the SHA-256 the release publishes beside it, and against its GitHub build attestation from Astral's release workflow when `gh` is installed.
 
-**The locked tools.** `src/install/<tool>/locks.txt` holds a lock for each release the orb installs (mypy **2.4.0**, Pyright **1.1.414**, deptry **0.25.1**, Griffe **2.4.1**, twine **7.0.0**, check-wheel-contents **0.6.3**), with every dependency pinned and every wheel by SHA-256, for CPython 3.11 to 3.14 on x86_64 and aarch64, glibc and musl. `src/install/lock.sh -t <tool> -v <version>` writes a new one; for twine, it also checks the wheel's PyPI provenance when `pypi-attestations` is installed.
+**The locked tools.** `src/install/<tool>/locks.txt` holds a lock for each release the orb installs (mypy **2.4.1** and **2.4.0**, Pyright **1.1.414**, deptry **0.25.1**, Griffe **2.4.1**, twine **7.0.0**, check-wheel-contents **0.6.3**), with every dependency pinned and every wheel by SHA-256, for CPython 3.11 to 3.14 on x86_64 and aarch64, glibc and musl. `src/install/lock.sh -t <tool> -v <version>` writes a new one; for twine, it also checks the wheel's PyPI provenance when `pypi-attestations` is installed.
 
 A release goes into a table or a lock only once it is seven days old, so a compromised release has time to come to light.
 

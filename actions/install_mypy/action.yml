@@ -17,10 +17,10 @@ author: juburr
 inputs:
   version:
     description: >
-      The mypy release to install, such as 2.4.0. strict verification installs only
+      The mypy release to install, such as 2.4.1. strict verification installs only
       the releases this orb has a lock for. A leading "v" is ignored, and
       environment variables are expanded.
-    default: "2.4.0"
+    default: "2.4.1"
   index_url:
     description: >
       The package index to download from, such as a PyPI mirror in Artifactory or
@@ -61,7 +61,7 @@ inputs:
   uv_version:
     description: >
       The version of uv to install first (see install_uv).
-    default: "0.13.6"
+    default: "0.13.10"
   download_base_url:
     description: >
       Base URL of an internal mirror of GitHub releases to download uv from (see

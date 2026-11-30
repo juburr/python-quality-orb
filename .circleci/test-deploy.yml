@@ -77,12 +77,12 @@ jobs:
             set -x
             bin="${HOME}/.python-quality-orb/bin"
             [[ "$(command -v ruff)" == "${bin}/ruff" ]]
-            ruff --version | grep -qx 'ruff 0.17.2'
+            ruff --version | grep -qx 'ruff 0.17.6'
             ty --version | grep -q '^ty 0\.0\.91'
             uv --version | grep -q '^uv 0\.13\.6'
             # The binaries are the ones the checksum tables pin.
             arch=$(uname -m | sed 's/x86_64/amd64/; s/aarch64/arm64/')
-            for entry in ruff:0.17.2 ty:0.0.91 uv:0.13.6; do
+            for entry in ruff:0.17.6 ty:0.0.109 uv:0.13.10; do
                 tool=${entry%%:*}
                 expected=$(grep -F "[\"${entry#*:}/${arch}\"]" "src/install/${tool}/install.sh" | cut -d'"' -f4)
                 [[ "$(sha512sum "${bin}/${tool}" | cut -d' ' -f1)" == "${expected}" ]]
