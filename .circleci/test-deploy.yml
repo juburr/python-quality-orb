@@ -78,8 +78,8 @@ jobs:
             bin="${HOME}/.python-quality-orb/bin"
             [[ "$(command -v ruff)" == "${bin}/ruff" ]]
             ruff --version | grep -qx 'ruff 0.17.6'
-            ty --version | grep -q '^ty 0\.0\.91'
-            uv --version | grep -q '^uv 0\.13\.6'
+            ty --version | grep -q '^ty 0\.0\.109'
+            uv --version | grep -q '^uv 0\.13\.10'
             # The binaries are the ones the checksum tables pin.
             arch=$(uname -m | sed 's/x86_64/amd64/; s/aarch64/arm64/')
             for entry in ruff:0.17.6 ty:0.0.109 uv:0.13.10; do
@@ -88,7 +88,7 @@ jobs:
                 [[ "$(sha512sum "${bin}/${tool}" | cut -d' ' -f1)" == "${expected}" ]]
                 jq -e '.verified == true' "${bin}/.${tool}.install.json"
             done
-            mypy --version | grep -q '^mypy 2\.4\.0'
+            mypy --version | grep -q '^mypy 2\.4\.1'
             pyright --version | grep -q 'pyright 1\.1\.414'
             griffe --version | grep -q '2\.4\.1'
             twine --version | grep -q 'twine version 7\.0\.0'
@@ -256,10 +256,10 @@ jobs:
             jq -e 'any(.[]; .rule == "F401" and .path == "src/dirtypkg/calc.py")' "${reports}/lint.json"
             # yaml isn't installed. mypy knows its stub package, types-PyYAML, so it reports the import as
             # import-untyped ("Library stubs not installed"); Pyright bundles yaml's stubs, so it reports the
-            # missing source as reportMissingModuleSource; ty reports unresolved-import.
+            # missing source as reportMissingModuleSource; ty reports import-not-found (unresolved-import before 0.0.97).
             jq -e 'any(.[]; .rule == "return-value") and any(.[]; .rule == "import-untyped")' "${reports}/mypy.json"
             jq -e 'any(.[]; .rule == "reportReturnType") and any(.[]; .rule == "reportMissingModuleSource")' "${reports}/pyright.json"
-            jq -e 'any(.[]; .rule == "invalid-return-type" and .finding) and any(.[]; .rule == "unresolved-import")' "${reports}/ty.json"
+            jq -e 'any(.[]; .rule == "invalid-return-type" and .finding) and any(.[]; .rule == "import-not-found")' "${reports}/ty.json"
             jq -e '[.[].rule] | sort == ["DEP001", "DEP002"]' "${reports}/deps.json"
             jq -e '[.[] | select(.tool == "twine")] | length == 2' "${reports}/package.json"
             jq -e 'any(.[]; .tool == "check-wheel-contents")' "${reports}/package.json"
