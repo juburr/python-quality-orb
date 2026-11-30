@@ -256,10 +256,10 @@ jobs:
             jq -e 'any(.[]; .rule == "F401" and .path == "src/dirtypkg/calc.py")' "${reports}/lint.json"
             # yaml isn't installed. mypy knows its stub package, types-PyYAML, so it reports the import as
             # import-untyped ("Library stubs not installed"); Pyright bundles yaml's stubs, so it reports the
-            # missing source as reportMissingModuleSource; ty reports import-not-found (unresolved-import before 0.0.97).
+            # missing source as reportMissingModuleSource; ty reports invalid-explicit-return and import-not-found (invalid-return-type before 0.0.102, unresolved-import before 0.0.97).
             jq -e 'any(.[]; .rule == "return-value") and any(.[]; .rule == "import-untyped")' "${reports}/mypy.json"
             jq -e 'any(.[]; .rule == "reportReturnType") and any(.[]; .rule == "reportMissingModuleSource")' "${reports}/pyright.json"
-            jq -e 'any(.[]; .rule == "invalid-return-type" and .finding) and any(.[]; .rule == "import-not-found")' "${reports}/ty.json"
+            jq -e 'any(.[]; .rule == "invalid-explicit-return" and .finding) and any(.[]; .rule == "import-not-found")' "${reports}/ty.json"
             jq -e '[.[].rule] | sort == ["DEP001", "DEP002"]' "${reports}/deps.json"
             jq -e '[.[] | select(.tool == "twine")] | length == 2' "${reports}/package.json"
             jq -e 'any(.[]; .tool == "check-wheel-contents")' "${reports}/package.json"

@@ -392,7 +392,7 @@ mypy runs with `-O json --no-error-summary`, `--python-executable` the environme
 
 `ty check --output-format gitlab --python <environment>`. ty is in beta: its diagnostics change between releases, so pin `ty_version`. A file ty can't read, a configuration it can't use, or a crash fails the step either way. The job's `TY_*` variables and a user-level ty configuration are ignored.
 
-The default ty moved from 0.0.91 to 0.0.109 in this orb's 0.2.1, and ty renamed or split many rules in between, such as `unresolved-import`, now `import-not-found` (0.0.97). A configuration that still names a renamed rule gets a `renamed-rule` warning (and an unknown name an `unknown-rule` one), which fails the step at the default `fail_on: warning`. Rename the rules, or keep `ty_version: 0.0.91` until you do.
+The default ty moved from 0.0.91 to 0.0.109 in this orb's 0.2.1, and ty renamed or split many rules in between, such as `unresolved-import`, now `import-not-found` (0.0.97), and `invalid-return-type`, split into three rules such as `invalid-explicit-return` (0.0.102). A configuration that still names a renamed rule gets a `renamed-rule` warning (and an unknown name an `unknown-rule` one), which fails the step at the default `fail_on: warning`. Rename the rules, or keep `ty_version: 0.0.91` until you do.
 
 ### `python-quality/test`
 
