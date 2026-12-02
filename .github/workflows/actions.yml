@@ -304,7 +304,7 @@ jobs:
           jq -e 'any(.[]; .rule == "F401")' "${reports}/lint.json"
           jq -e 'any(.[]; .rule == "return-value")' "${reports}/mypy.json"
           jq -e 'any(.[]; .rule == "reportReturnType")' "${reports}/pyright.json"
-          jq -e 'any(.[]; .rule == "invalid-return-type")' "${reports}/ty.json"
+          jq -e 'any(.[]; .rule == "invalid-explicit-return")' "${reports}/ty.json"
           jq -e '.failures == 1' "${reports}/test.json"
           jq -e '[.[].rule] | sort == ["DEP001", "DEP002"]' "${reports}/deps.json"
           jq -e 'any(.[]; .tool == "twine") and any(.[]; .tool == "check-wheel-contents")' "${reports}/package.json"

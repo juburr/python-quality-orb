@@ -745,7 +745,7 @@ pq_ruff_findings() {
         fixable: (.fix != null),
         kind: (if .name == "unformatted" then "unformatted"
                elif .name == "invalid-syntax" then "syntax"
-               elif .name == "io-error" then "error"
+               elif .name == "io" then "error"
                elif ((.code // "") | test("^[A-Z]+[0-9]+$")) then "lint"
                else "error" end),
         level: "error"}

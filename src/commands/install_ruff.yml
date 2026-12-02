@@ -48,9 +48,9 @@ parameters:
       verification and is not recommended.
   version:
     type: string
-    default: "0.17.2"
+    default: "0.17.6"
     description: >
-      Version of ruff to install, such as 0.17.2. A leading "v" is
+      Version of ruff to install, such as 0.17.6. A leading "v" is
       ignored, and environment variables are expanded. Ruff's rules and
       formatting change between releases, so pin the release a project's
       own configuration was written for.

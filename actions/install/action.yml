@@ -25,15 +25,15 @@ inputs:
   ruff_version:
     description: >
       The Ruff release, when tools names it.
-    default: "0.17.2"
+    default: "0.17.6"
   ty_version:
     description: >
       The ty release, when tools names it.
-    default: "0.0.91"
+    default: "0.0.109"
   mypy_version:
     description: >
       The mypy release, when tools names it.
-    default: "2.4.0"
+    default: "2.4.1"
   pyright_version:
     description: >
       The Pyright release, when tools names it.
@@ -57,7 +57,7 @@ inputs:
   uv_version:
     description: >
       The uv release, when tools names uv, python or a tool installed with it.
-    default: "0.13.6"
+    default: "0.13.10"
   python:
     description: >
       The Python the tools installed with uv run on: 3.11 to 3.14 for a CPython that
